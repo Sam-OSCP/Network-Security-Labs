@@ -17,3 +17,11 @@ Hands-on virtual networking and Wireshark packet analysis labs built in GNS3.
 - **Key Observations:**
   - **Passive Sniffing on `PC3`:** Captured traffic directly on `Hub1 Ethernet2 → PC3 Ethernet0` while `PC1` pinged `PC2`.
   - **Broadcast Flooding:** Observed all 12 `ARP` and `ICMP` packets between `PC1` and `PC2` arriving on `PC3`'s interface, demonstrating why Layer 1 Hubs expose private network traffic to eavesdropping compared to Layer 2 Switches.
+
+
+## Lab 03: Host-Only Cloud Bridging & Local Discovery Noise Analysis (`host-noise-discovery-lab.pcapng`)
+- **Topology:** Virtual PC (`PC1`: `192.168.137.10/24`) connected via an Ethernet Switch (`Switch1`) to a GNS3 `Cloud` node bridged to a VirtualBox Host-Only Adapter (`192.168.56.1`).
+- **Tools Used:** GNS3, Wireshark.
+- **Key Observations:**
+  - **Host Discovery Traffic (`MDNS` & `SSDP`):** Captured live background broadcast chatter from the host adapter (`192.168.56.1`), including `MDNS` (`224.0.0.251`) `_ipp._tcp.local` service queries and `SSDP` (`239.255.255.250`) `M-SEARCH` broadcasts.
+  - **Subnet Isolation Diagnosis:** Observed unanswered `ARP` requests from `PC1` (`192.168.137.10`) searching for gateway `192.168.137.1` on the `192.168.56.0/24` bridge—demonstrating how subnet mismatches prevent gateway routing and how Wireshark isolates signal from OS broadcast noise.
